@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.example.budgetbud.EditExpenseDialogController"
+      spacing="10" alignment="CENTER" style="-fx-padding: 20;">
+
+    <Label text="Edit Expense" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
+
+    <TextField fx:id="dateField" promptText="Date (YYYY-MM-DD)" />
+    <TextField fx:id="categoryField" promptText="Category" />
+    <TextField fx:id="descriptionField" promptText="Description" />
+    <TextField fx:id="amountField" promptText="Amount" />
+
+    <HBox spacing="10" alignment="CENTER">
+        <Button text="Save" onAction="#onSave" />
+        <Button text="Cancel" onAction="#onCancel" />
+    </HBox>
+</VBox>

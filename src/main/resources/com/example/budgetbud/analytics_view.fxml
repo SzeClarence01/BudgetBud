@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="747.0" prefWidth="540.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/17.0.12" fx:controller="com.example.budgetbud.AnalyticsController">
+    <children>
+        <!-- Top Navigation Bar -->
+        <HBox spacing="10" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
+            <Button fx:id="dashboardButton" onAction="#switchToDashboard" text="Dashboard" />
+            <Button fx:id="addExpenseButton" onAction="#switchToAddExpense" text="Add Expense" />
+            <Button fx:id="historyButton" onAction="#switchToHistory" text="History" />
+            <Button fx:id="analyticsButton" text="Analytics" />
+            <Region fx:id="spacer" HBox.hgrow="ALWAYS" />
+            <Button fx:id="logoutButton" onAction="#logout" text="Logout" />
+        </HBox>
+
+        <!-- Analytics Content -->
+        <VBox spacing="20" AnchorPane.leftAnchor="20" AnchorPane.rightAnchor="20" AnchorPane.topAnchor="60">
+            <Label text="Visualization &amp; Settings Screen" />
+
+            <PieChart fx:id="categoryChart" prefHeight="300" />
+
+            <!-- Settings Panel -->
+            <TitledPane expanded="true" text="Settings Panel">
+                <VBox spacing="15">
+                    <!-- Budget Settings -->
+                    <Label text="Monthly Budget" />
+                    <TextField fx:id="budgetField" promptText="Enter your monthly budget" />
+                    <Button fx:id="updateBudgetButton" onAction="#updateBudget" text="Update Budget" />
+
+                    <!-- Monthly Reset -->
+                    <Label text="Monthly Reset Settings" />
+                    <CheckBox fx:id="autoResetCheckbox" onAction="#onCheckboxChanged" text="Enable Auto-Reset" />
+
+                    <!-- Export & Notification -->
+                    <Label text="Export &amp; Notification Settings" />
+                    <CheckBox fx:id="notificationsCheckbox" onAction="#onCheckboxChanged" text="Enable Notifications" />
+                    <HBox spacing="10">
+                        <Button fx:id="exportCsvButton" onAction="#handleExportCsv" text="Export CSV" />
+                        <Button fx:id="resetDataButton" onAction="#handleResetData" text="Reset Data" />
+                    </HBox>
+                </VBox>
+            </TitledPane>
+        </VBox>
+    </children>
+</AnchorPane>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<StackPane xmlns="http://javafx.com/javafx/24.0.1"
+           xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="com.example.budgetbud.LoginController"
+           prefWidth="600" prefHeight="400">
+
+    <VBox alignment="CENTER" spacing="10">
+        <children>
+            <Label text="Login Screen"/>
+            <Label text="[Username TextField Label]"/>
+            <TextField fx:id="usernameField" promptText="Username Input Field" maxWidth="250"/>
+            <Label text="[Password Field Label]"/>
+            <PasswordField fx:id="passwordField" promptText="Password Input Field" maxWidth="250"/>
+            <Label fx:id="loginStatus" textFill="red" text=""/>
+            <Button fx:id="LoginButton" text="Login Button" onAction="#handleLogin" maxWidth="250"/>
+            <Button fx:id="registerToggleButton" onAction="#handleRegister" text="Register Toggle Button" maxWidth="250"/>
+        </children>
+    </VBox>
+</StackPane>

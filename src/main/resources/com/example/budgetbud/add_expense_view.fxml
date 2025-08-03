@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="384.0" prefWidth="454.0" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/17.0.12" fx:controller="com.example.budgetbud.AddExpenseController">
+    <children>
+        <HBox spacing="10" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="0">
+            <Button fx:id="dashboardButton" onAction="#switchToDashboard" text="Dashboard" />
+            <Button fx:id="addExpenseButton" text="Add Expense" />
+            <Button fx:id="historyButton" onAction="#switchToHistory" text="History" />
+            <Button fx:id="analyticsButton" onAction="#switchToAnalytics" text="Analytics" />
+            <Region fx:id="spacer" HBox.hgrow="ALWAYS" />
+            <Button text="Logout" fx:id="logoutButton" onAction="#logout"/>
+        </HBox>
+
+        <VBox alignment="CENTER" spacing="20" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0" AnchorPane.topAnchor="60">
+            <VBox maxWidth="400" spacing="10">
+
+                <Label text="[Expense Logging Screen]" />
+
+                <VBox spacing="5">
+                    <Label text="[Category Dropdown Label]" />
+                    <ComboBox fx:id="categoryField" promptText="[Category Dropdown]" />
+                    <Label text="[Amount Input Field Label]" />
+                    <TextField fx:id="amountField" promptText="[Amount Input Field]" />
+                    <Label text="[Date Picker Label]" />
+                    <DatePicker fx:id="datePicker" />
+                    <Label text="[Description Field Label]" />
+                    <TextField fx:id="descriptionField" promptText="[Description Text Field]" />
+                </VBox>
+
+                <Button fx:id="submitExpenseButton" text="[Submit/Add Button]" onAction="#handleAddExpense" />
+            </VBox>
+        </VBox>
+    </children>
+</AnchorPane>

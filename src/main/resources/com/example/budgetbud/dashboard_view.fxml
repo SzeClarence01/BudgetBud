@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="427.0" prefWidth="466.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.budgetbud.DashboardController">
+
+    <children>
+        <HBox spacing="10" AnchorPane.leftAnchor="10" AnchorPane.topAnchor="10">
+            <Button fx:id="dashboardButton" onAction="#backToDashboard" text="Dashboard" />
+            <Button fx:id="addExpenseButton" onAction="#goToAddExpense" text="Add Expense" />
+            <Button fx:id="historyButton" onAction="#goToHistory" text="History" />
+            <Button fx:id="analyticsButton" onAction="#goToAnalytics" text="Analytics" />
+            <Region fx:id="spacer" HBox.hgrow="ALWAYS" />
+            <Button text="Logout" fx:id="logoutButton" onAction="#logout"/>
+        </HBox>
+
+        <!-- Welcome + Progress Bar -->
+        <VBox spacing="15" AnchorPane.leftAnchor="50" AnchorPane.rightAnchor="50" AnchorPane.topAnchor="60">
+            <Label text="Welcome back, Demo User!" />
+
+            <!-- FIXED -->
+            <ProgressBar fx:id="budgetProgressBar" prefWidth="300" />
+
+            <!-- Expense Summary Cards -->
+            <HBox spacing="30">
+                <VBox spacing="3">
+                    <Label text="Total Expenses" />
+                    <Label fx:id="totalExpensesLabel" text="X,XXX,XXX" />
+                    <Label text="[Time Period Label]" />
+                </VBox>
+                <VBox spacing="3">
+                    <Label text="Transaction Count" />
+                    <Label fx:id="transactionCountLabel" text="XX" />
+                    <Label text="[Time Period Label]" />
+                </VBox>
+                <VBox spacing="3">
+                    <Label text="Average Expense" />
+                    <Label fx:id="avgExpenseLabel" text="X,XXX" /> <!-- FIXED -->
+                    <Label text="[Time Period Label]" />
+                </VBox>
+            </HBox>
+
+            <!-- New: Remaining Budget -->
+            <VBox spacing="3">
+                <Label text="Remaining Budget" />
+                <Label fx:id="remainingBudgetLabel" text="X,XXX" />
+            </VBox>
+
+            <!-- Recent Expenses List -->
+            <VBox spacing="5">
+                <Label text="Recent Expenses:" />
+                <ListView fx:id="recentExpensesList" prefHeight="100" />
+            </VBox>
+        </VBox>
+    </children>
+</AnchorPane>

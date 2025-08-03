@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.example.budgetbud.HistoryController">
+    <children>
+        <!-- Top Navigation Bar -->
+        <HBox spacing="10" AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0" AnchorPane.rightAnchor="0">
+            <Button text="Dashboard" fx:id="dashboardButton" onAction="#switchToDashboard"/>
+            <Button text="Add Expense" fx:id="addExpenseButton" onAction="#switchToAddExpense"/>
+            <Button text="History" fx:id="historyButton"/>
+            <Button text="Analytics" fx:id="analyticsButton" onAction="#switchToAnalytics"/>
+            <Region fx:id="spacer" HBox.hgrow="ALWAYS"/>
+            <Button text="Logout" fx:id="logoutButton" onAction="#logout"/>
+        </HBox>
+
+
+        <!-- Expense History Table -->
+        <VBox spacing="10" AnchorPane.topAnchor="60" AnchorPane.leftAnchor="20" AnchorPane.rightAnchor="20" AnchorPane.bottomAnchor="20">
+        <Label text="[Expense History Screen]" />
+            <TableView fx:id="expenseTable" VBox.vgrow="ALWAYS" editable="true">
+            <columns>
+                    <TableColumn fx:id="dateColumn" text="Date" />
+                    <TableColumn fx:id="categoryColumn" text="Category" />
+                    <TableColumn fx:id="descriptionColumn" text="Description" />
+                    <TableColumn fx:id="amountColumn" text="Amount" />
+                    <TableColumn fx:id="actionsColumn" text="Actions" prefWidth="150.0"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </children>
+</AnchorPane>
